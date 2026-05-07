@@ -1,0 +1,18 @@
+{
+  "name": "codex-image-bridge",
+  "version": "0.1.0",
+  "description": "Production-grade Codex image_gen bridge for Claude Code. Sandbox-correct, strict output contract, opinionated quality (gpt-image-2 only). Solves the silent stdin-hang that breaks naive codex exec wrappers.",
+  "author": {
+    "name": "RolandOne"
+  },
+  "homepage": "https://github.com/RolandOne/codex-image-generation",
+  "repository": "https://github.com/RolandOne/codex-image-generation",
+  "license": "MIT",
+  "keywords": [
+    "image-generation",
+    "codex",
+    "gpt-image",
+    "claude-code",
+    "skill"
+  ]
+}
