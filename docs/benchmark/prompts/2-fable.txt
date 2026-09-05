@@ -1,0 +1,15 @@
+Use $imagegen to generate one image with the built-in image_gen tool. Use the following prompt spec as the image_gen prompt. You may normalize its formatting, but do not add or remove creative requirements:
+
+Use case: stylized-concept (2D game item asset)
+Asset type: single item sprite for a casual mobile RPG inventory, to be composited over varying backgrounds; square canvas
+Primary request: a closed wooden treasure chest with dark iron bands and a gold padlock
+Subject: chest seen from a three-quarter front angle about 15 degrees above eye level so both the curved lid top and the front face are visible
+Style/medium: clean hand-painted stylized game art in the manner of polished mobile RPG item icons; crisp readable silhouette; slightly exaggerated chunky proportions; subtle painterly wood grain and worn metal texture
+Lighting: single key light from the upper left, soft ambient fill, small specular highlights on the iron bands and padlock; no cast shadow on any ground
+Color palette: warm oak brown wood, dark beveled iron bands, saturated gold padlock and corner caps, one small teal gem inset in the lock as an accent
+Composition/framing: chest centered, filling about 80% of the canvas with even transparent padding on all sides
+Background: fully transparent (true alpha channel); no backdrop, no ground plane, no drop shadow, no vignette, no glow outside the silhouette
+Constraints: edges clean and anti-aliased against transparency; exactly one object; no text; no watermark
+Avoid: open lid, spilled coins, scene elements, floor or table, outer glow, checkerboard pattern drawn into the image
+
+After generation, copy the final image to <OUTPUT_PATH> (from $CODEX_HOME/generated_images). Report the saved absolute path on its own line prefixed exactly with 'SAVED: '. Do not modify any other files.

@@ -1,0 +1,18 @@
+Use $imagegen to generate one image with the built-in image_gen tool. Use the following prompt spec as the image_gen prompt. You may normalize its formatting, but do not add or remove creative requirements:
+
+Use case: scientific-educational
+Asset type: classroom poster explaining the water cycle for ten-year-olds; landscape 4:3
+Primary request: a friendly, accurate diagram of the water cycle in one continuous landscape scene: sun, ocean, mountains, trees, clouds, and a river returning to the sea
+Labeled stages (exact text, each with an arrow showing its direction):
+1. "Evaporation": arrows rising from the ocean surface toward the sky
+2. "Transpiration": small arrows rising from a stand of trees on the hillside
+3. "Condensation": water vapor gathering into clouds
+4. "Precipitation": rain falling from the clouds over the mountains, with a few snowflakes at the peak
+5. "Collection": river and lake water flowing back into the ocean, plus a small label "Groundwater" below the surface with an arrow toward the sea
+Title (verbatim): "The Water Cycle"
+Style/medium: bright flat illustration with soft shading, rounded friendly shapes, clear sans-serif labels in dark navy, each label placed beside its arrow with a short leader line
+Color palette: sky blue, sea teal, warm yellow sun, green hills, white-gray clouds
+Constraints: every label spelled exactly as given and readable from across a room; the arrows must form a loop that makes physical sense; no extra labels; no paragraphs of text
+Avoid: cartoon faces on the sun or clouds, clutter, misspellings, photographic elements, brand names
+
+After generation, copy the final image to <OUTPUT_PATH> (from $CODEX_HOME/generated_images). Report the saved absolute path on its own line prefixed exactly with 'SAVED: '. Do not modify any other files.

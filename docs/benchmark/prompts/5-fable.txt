@@ -1,0 +1,14 @@
+Use $imagegen to generate one image with the built-in image_gen tool. Use the following prompt spec as the image_gen prompt. You may normalize its formatting, but do not add or remove creative requirements:
+
+Use case: product-mockup
+Asset type: e-commerce main product image, square 1:1, to sit on a white product-listing page
+Primary request: a matte speckled stoneware coffee mug, 12 oz, warm off-white glaze with an unglazed natural clay rim and handle accent
+Subject: a single mug, handle facing right, three-quarter view from about 20 degrees above, empty so the glazed interior is visible
+Scene/backdrop: seamless pure white studio background; the mug stands on the same white surface with a soft, short contact shadow directly beneath it and a very faint reflection
+Lighting: large softbox key light from the upper left, white fill card on the right, gentle highlight along the rim, no harsh specular hotspots
+Style/medium: photorealistic commercial product photography, 85mm lens look, everything in sharp focus, true-to-life color, neutral white balance
+Composition/framing: mug centered, occupying about 65% of the frame height, equal margins on all sides, nothing else in frame
+Constraints: physically correct handle attachment; consistent glaze; no text; no logos; no props; no liquid
+Avoid: wood tables, plants, coffee beans, steam, dramatic color grading, lifestyle scene, multiple mugs
+
+After generation, copy the final image to <OUTPUT_PATH> (from $CODEX_HOME/generated_images). Report the saved absolute path on its own line prefixed exactly with 'SAVED: '. Do not modify any other files.

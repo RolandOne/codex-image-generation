@@ -1,0 +1,14 @@
+Use $imagegen to generate one image with the built-in image_gen tool. Use the following prompt spec as the image_gen prompt. You may normalize its formatting, but do not add or remove creative requirements:
+
+Use case: logo-brand
+Asset type: primary logo lockup for a specialty coffee roastery, presented flat on a plain white background; vector-friendly (clean shapes, no gradients, no photo textures); square canvas
+Brand: "Northwind Roasters", a small-batch roaster in a cold northern port town; personality: honest, crafted, a little rugged, never cutesy
+Mark concept: a simple geometric compass-north arrow whose tail becomes a single stylized wisp of steam rising from a coffee-bean silhouette; the mark must still read at 32 px
+Lockup: mark centered above the wordmark; wordmark in two lines, "NORTHWIND" large in a sturdy condensed sans-serif with slightly widened letter-spacing, and "ROASTERS" smaller beneath with wider tracking; both lines share the same left and right edges; one thin rule between the two words
+Text (verbatim, all caps, spelled exactly): "NORTHWIND" / "ROASTERS"
+Color: two colors only: deep navy (#14304A) for the mark and wordmark, warm ochre (#C8862B) for the bean and the thin rule; white background
+Composition: lockup centered with generous margin, occupying about 60% of the canvas width
+Constraints: exactly one lockup; letters crisp and evenly spaced; no tagline, no established-year line, no circular badge, no mockup, no shadow
+Avoid: the generic coffee-cup-with-steam icon, mountains, hipster badge clutter, gradients, 3D effects, misspellings
+
+After generation, copy the final image to <OUTPUT_PATH> (from $CODEX_HOME/generated_images). Report the saved absolute path on its own line prefixed exactly with 'SAVED: '. Do not modify any other files.

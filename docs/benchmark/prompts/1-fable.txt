@@ -1,0 +1,17 @@
+Use $imagegen to generate one image with the built-in image_gen tool. Use the following prompt spec as the image_gen prompt. You may normalize its formatting, but do not add or remove creative requirements:
+
+Use case: ads-marketing
+Asset type: landing-page hero background, 16:9 landscape; headline copy will be overlaid on the left third
+Primary request: cinematic photograph of a pickleball rally on an outdoor court with a subtle, tasteful video-analytics overlay motif
+Subject: two players mid-rally at the kitchen line; the near player in a low athletic stance about to hit a dink; one yellow pickleball frozen mid-air with a faint motion trail
+Scene/backdrop: blue-and-green outdoor pickleball court with white lines, golden-hour sunlight, shallow depth of field, softly blurred fencing and trees behind
+Analytics motif: one thin semi-transparent white bounding box around the near player and a small dotted ball-trajectory arc; overlays minimal and elegant, no dashboards, no charts, no numbers
+Composition/framing: action in the right two-thirds; the left third is clean, softly out-of-focus court surface reserved for headline text; level horizon; low camera angle from behind the baseline
+Lighting/mood: warm golden-hour backlight with rim light on the players; energetic but premium and calm
+Color palette: court blue (#1F5FA8) and green (#2E8B57), warm amber highlights, crisp white lines
+Style/medium: photorealistic sports photography, 35mm lens, f/2.8, fast shutter, natural film-like color
+Text (verbatim): none
+Constraints: exactly one ball; real pickleball paddles (solid faces, not tennis rackets); realistic anatomy and hands; no logos; no watermark
+Avoid: any text, UI dashboards, tennis rackets, indoor gym, cartoon or 3D-render look, oversaturation
+
+After generation, copy the final image to <OUTPUT_PATH> (from $CODEX_HOME/generated_images). Report the saved absolute path on its own line prefixed exactly with 'SAVED: '. Do not modify any other files.

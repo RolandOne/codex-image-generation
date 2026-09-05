@@ -1,0 +1,13 @@
+Use $imagegen to generate one image with the built-in image_gen tool. Use the following prompt spec as the image_gen prompt. You may normalize its formatting, but do not add or remove creative requirements:
+
+Use case: photorealistic-natural
+Asset type: editorial photograph for a magazine feature on remote work; 3:2 landscape
+Primary request: a candid moment of a woman in her thirties working on a laptop at a window table in a small independent cafe
+Subject: she is mid-thought, looking slightly away from the screen toward the window, one hand resting on a ceramic cup; natural, unposed expression and a real, slightly slouched posture, not a smile at the camera
+Scene/backdrop: worn wooden table, a half-finished flat white, a notebook with a pen, soft background of shelves and a barista out of focus; morning light through the window on the left
+Style/medium: documentary editorial photography, 50mm at f/2, natural light only, gentle film-like grain, true skin tones, slight warmth in the highlights, no HDR look
+Composition/framing: subject off-center on the right third, window light raking across the table from the left, the foreground cup slightly out of focus, shallow depth of field
+Constraints: the laptop screen shows only a soft neutral blur, no readable interface; no visible brand logos; realistic hands with five fingers; only one person in focus
+Avoid: stock-photo smile, posed hands hovering over the keyboard, an overly clean set, teal-and-orange grading, wide-angle distortion, any text overlay
+
+After generation, copy the final image to <OUTPUT_PATH> (from $CODEX_HOME/generated_images). Report the saved absolute path on its own line prefixed exactly with 'SAVED: '. Do not modify any other files.

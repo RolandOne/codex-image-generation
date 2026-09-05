@@ -1,0 +1,1 @@
+Use $imagegen to generate one image with the built-in image_gen tool. Prompt: photo of a woman working on a laptop in a cafe. After generation, copy the final image to <OUTPUT_PATH> (from $CODEX_HOME/generated_images). Report the saved absolute path on its own line prefixed exactly with 'SAVED: '. Do not modify any other files.

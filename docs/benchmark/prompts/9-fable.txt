@@ -1,0 +1,13 @@
+Use $imagegen to generate one image with the built-in image_gen tool. Use the following prompt spec as the image_gen prompt. You may normalize its formatting, but do not add or remove creative requirements:
+
+Use case: stylized-concept (2D game asset)
+Asset type: pixel-art walk-cycle sprite sheet for a side-scrolling platformer; wide landscape canvas
+Primary request: a knight character walking, shown as a single row of exactly six animation frames, evenly spaced from left to right, every frame the same size
+Subject: small chibi-proportioned knight about two and a half heads tall, facing right, silver plate armor with a blue tabard, closed great helm with a small red plume, round shield on the back, sword sheathed at the hip
+Animation: frames one to six form a looping walk cycle: contact, down, passing, up, then the mirrored contact and passing for the other leg; the feet stay on one shared baseline; the head bobs by one pixel on the down frames
+Style/medium: crisp 16-bit era pixel art, roughly 48 by 48 pixels per character, hard pixel edges with no anti-aliasing or blur, a limited palette of about 16 colors, a one-pixel dark outline, top-left light source
+Layout: the six frames sit in one horizontal strip with equal gutters between them on a plain flat light-gray background (#E5E5E5)
+Constraints: exactly six frames, identical frame size, consistent character design and colors in every frame; no text, no labels, no numbering, no grid lines
+Avoid: 3D shading, gradients, motion blur, mixed pixel sizes, a character that changes scale between frames, more or fewer than six frames
+
+After generation, copy the final image to <OUTPUT_PATH> (from $CODEX_HOME/generated_images). Report the saved absolute path on its own line prefixed exactly with 'SAVED: '. Do not modify any other files.

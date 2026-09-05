@@ -1,0 +1,23 @@
+Use $imagegen to generate one image with the built-in image_gen tool. Use the following prompt spec as the image_gen prompt. You may normalize its formatting, but do not add or remove creative requirements:
+
+Use case: ui-mockup
+Asset type: high-fidelity iOS app screen for a design case study; portrait phone aspect (9:19.5); screen only, no device bezel
+Primary request: the "Today" home screen of a minimalist habit-tracker app named "Loop"
+Layout, top to bottom:
+- iOS status bar: time "9:41" on the left; signal, Wi-Fi and battery icons on the right
+- Header: large bold title "Today" on the left, small calendar icon on the right; subtitle beneath in gray: "Wednesday, 2 September"
+- Weekly strip: seven small circles labeled M T W T F S S; Monday and Tuesday filled in indigo as completed days; Wednesday outlined and highlighted as today; the rest empty
+- Progress card: rounded white card with the text "3 of 5 done" and a thin ring progress indicator at 60%
+- Habit list of five rounded white rows, each with a left icon inside a soft pastel circle, the habit name, a small gray streak label, and a right-side circular checkmark control:
+  "Drink water" — "12 day streak" — checked
+  "Morning run" — "5 day streak" — checked
+  "Read 20 pages" — "21 day streak" — checked
+  "Meditate" — "2 day streak" — unchecked
+  "No sugar" — "8 day streak" — unchecked
+- Floating circular "+" button, indigo, bottom right above the tab bar
+- Bottom tab bar with three items: "Today" (active, indigo), "Stats", "Settings"
+Style: clean modern iOS design, SF-style sans-serif, 8pt spacing grid, 16pt corner radii, soft off-white background (#F7F7F9), primary accent indigo (#5B5BD6), completed checks in green (#22C55E), plenty of whitespace
+Constraints: all text spelled exactly as written and legible; consistent left alignment; realistic iOS proportions and touch-target sizes; single screen only
+Avoid: device frame, hand holding a phone, background scene, extra screens, heavy gradients, lorem ipsum, misspelled labels, clutter
+
+After generation, copy the final image to <OUTPUT_PATH> (from $CODEX_HOME/generated_images). Report the saved absolute path on its own line prefixed exactly with 'SAVED: '. Do not modify any other files.

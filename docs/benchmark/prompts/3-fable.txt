@@ -1,0 +1,19 @@
+Use $imagegen to generate one image with the built-in image_gen tool. Use the following prompt spec as the image_gen prompt. You may normalize its formatting, but do not add or remove creative requirements:
+
+Use case: infographic-diagram
+Asset type: explainer infographic for a home-energy blog, portrait 3:4
+Primary request: a clear diagram of how an air-source heat pump heats a home in winter, showing the refrigerant cycle
+Layout: title band across the top; below it, the outdoor unit on the left and a simplified house cross-section on the right, connected by the refrigerant loop drawn as a closed rectangle of pipes with arrows showing flow direction; four numbered callouts placed at the four components along the loop; short footer band at the bottom
+Components and labels (exact text, in loop order):
+1. "Evaporator (outdoor coil)" with caption "Cold refrigerant absorbs heat from outside air, even in winter"
+2. "Compressor" with caption "Raises the refrigerant's pressure and temperature"
+3. "Condenser (indoor coil)" with caption "Hot refrigerant releases heat into the home's air"
+4. "Expansion valve" with caption "Drops the pressure so the refrigerant turns cold again"
+Title (verbatim): "How a Heat Pump Heats Your Home"
+Footer (verbatim): "Heat pumps move heat instead of making it: about 3 units of heat for every 1 unit of electricity"
+Color coding: cold side of the loop (expansion valve to evaporator to compressor inlet) in blue (#3B82F6); hot side (compressor outlet through the condenser) in orange (#F97316); outdoor air arrows light blue entering the outdoor unit; indoor warm-air arrows orange leaving the indoor unit into the rooms
+Style/medium: flat vector infographic, clean geometric sans-serif typography, generous whitespace, consistent thin line weights, soft shadow only under the two units, off-white background
+Constraints: every text string spelled exactly as given and clearly legible; labels never overlap artwork; only the four components listed; the loop must be physically plausible (compressor between evaporator and condenser, expansion valve between condenser and evaporator)
+Avoid: clutter, unrelated decorative icons, extra paragraphs, misspellings, 3D rendering, photographic elements, brand names
+
+After generation, copy the final image to <OUTPUT_PATH> (from $CODEX_HOME/generated_images). Report the saved absolute path on its own line prefixed exactly with 'SAVED: '. Do not modify any other files.

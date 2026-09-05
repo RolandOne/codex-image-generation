@@ -1,0 +1,18 @@
+Use $imagegen to generate one image with the built-in image_gen tool. Use the following prompt spec as the image_gen prompt. You may normalize its formatting, but do not add or remove creative requirements:
+
+Use case: ads-marketing
+Asset type: Instagram feed post, square 1:1, for an independent sneaker store's summer sale
+Primary request: a bold, clean sale creative with one hero sneaker and a short text hierarchy
+Subject: a single white-and-orange low-top running sneaker floating at a dynamic 30-degree tilt, laces slightly loose, lit with soft studio light and a subtle drop shadow beneath it
+Scene/backdrop: flat warm coral background (#FF6B4A) with a large soft off-white circle behind the shoe for contrast
+Text (verbatim, exact spelling and line breaks):
+line 1, top left, small uppercase with wide tracking: "SUMMER SALE"
+line 2, large bold headline on two lines: "UP TO" / "40% OFF"
+line 3, bottom left, small: "June 14 - 30 · In store and online"
+line 4, bottom right, a rounded pill button reading: "Shop now"
+Typography: heavy geometric sans-serif for the headline in off-white; small text in deep navy (#14213D); keep all text inside a safe margin of at least 8% from every edge
+Composition: text stacked on the left half; the sneaker occupies the right two-thirds and overlaps the circle; strong hierarchy and generous whitespace
+Constraints: exactly one sneaker; every text string spelled exactly as given; no brand logos on the shoe; no extra copy; no price tags or stickers
+Avoid: clutter, multiple shoes, gradients, misspellings, lorem ipsum, lens flare, 3D text effects
+
+After generation, copy the final image to <OUTPUT_PATH> (from $CODEX_HOME/generated_images). Report the saved absolute path on its own line prefixed exactly with 'SAVED: '. Do not modify any other files.
