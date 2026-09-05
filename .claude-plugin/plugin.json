@@ -1,7 +1,7 @@
 {
   "name": "codex-image-bridge",
-  "version": "0.1.0",
-  "description": "Production-grade Codex image_gen bridge for Claude Code. Sandbox-correct, strict output contract, opinionated quality (gpt-image-2 only). Solves the silent stdin-hang that breaks naive codex exec wrappers.",
+  "version": "0.2.0",
+  "description": "Codex image_gen bridge for Claude Code in which Claude writes the production prompt spec and Codex generates (gpt-image-2 only). Sandbox-correct (--sandbox workspace-write), native transparency, strict output contract, immune to the codex exec stdin-hang.",
   "author": {
     "name": "RolandOne"
   },

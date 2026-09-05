@@ -1,16 +1,17 @@
 # codex-image-bridge
 
-Production-grade Codex `image_gen` bridge for Claude Code. Sandbox-correct, opinionated about quality, and immune to the silent stdin-hang that breaks naive `codex exec` wrappers.
+Production-grade Codex `image_gen` bridge for Claude Code. Claude writes the prompt spec, Codex generates. Sandbox-correct, opinionated about quality, and immune to the silent stdin-hang that breaks naive `codex exec` wrappers.
 
 ## What this is
 
-Claude Code has no first-party image generation. Codex CLI does — it ships a headless `image_gen` tool that uses `gpt-image-2`. This plugin wires that tool into Claude Code as a skill, so when you ask Claude to "generate a hero image" or "make a 1024x1024 sprite," it shells out to `codex exec` and hands you back the saved file path.
+Claude Code has no first-party image generation. Codex CLI does — it ships a headless `image_gen` tool that uses `gpt-image-2`. This plugin wires that tool into Claude Code as a skill, so when you ask Claude to "generate a hero image" or "make a transparent sprite," Claude first rewrites your brief into a production prompt spec (subject, composition, lighting, palette, exact text, constraints, avoid-list), then shells out to `codex exec` and hands you back the saved file path. The spec is saved beside the image as `<name>.spec.md`.
 
 There is already at least one community skill that bridges Codex `image_gen` into Claude Code. This one is opinionated differently:
 
-- **No `--yolo`.** Runs in `--full-auto` with explicit `--add-dir` extensions for the destination and Codex's image cache. The sandbox stays on.
-- **`gpt-image-2` only.** No silent fallback to `gpt-image-1.5`. No fallback to the `scripts/image_gen.py` CLI path. Transparency goes through the chroma-key script with a single retry budget; if that fails, the skill stops and reports rather than degrading model quality.
-- **Strict output contract.** The skill replies with `Generated N image(s):` and the absolute paths. Nothing else. Predictable for downstream automation.
+- **Claude writes the spec.** The brief never goes to Codex verbatim. A reasoning model in front of the image model is the product; see the benchmark below.
+- **No `--yolo`.** Runs with `--sandbox workspace-write` and explicit `--add-dir` extensions for the destination and Codex's image cache. The sandbox stays on. (`--full-auto` was removed from `codex exec` in Codex 0.147.)
+- **`gpt-image-2` only.** No silent fallback to `gpt-image-1.5`. No fallback to the `scripts/image_gen.py` CLI path. Transparency uses `image_gen`'s native alpha (Codex 0.148+); if it comes back without alpha, the skill stops and reports rather than degrading model quality.
+- **Strict output contract.** The skill replies with `Generated N image(s):` and the absolute paths. Nothing else. Predictable for downstream automation. The spec file sits beside the image but is not listed.
 - **Documented gotchas.** Two failure modes that silently break the naive version are spelled out in `SKILL.md`:
   - `codex exec` hangs forever on `Reading additional input from stdin...` if stdin is a non-tty pipe. The skill closes stdin with `</dev/null` and forbids heredoc prompt construction.
   - `$$` in temp-file paths does not survive between Claude Code Bash tool calls (each call spawns a fresh subprocess). The skill uses `mktemp` and threads the literal path through both calls.
@@ -30,7 +31,8 @@ After install, run `/reload-plugins` to activate.
 ## Prerequisites
 
 - Codex CLI installed and `codex login` completed at least once. No `OPENAI_API_KEY` needed — auth is Codex's.
-- Codex's bundled `imagegen` system skill, which ships at `${CODEX_HOME:-$HOME/.codex}/skills/.system/imagegen/SKILL.md` in recent Codex releases. If you don't have it, upgrade Codex.
+- Codex's bundled `imagegen` system skill, which ships at `${CODEX_HOME:-$HOME/.codex}/skills/.system/imagegen/SKILL.md` in recent Codex releases. If you don't have it, upgrade Codex. Codex 0.148 or newer is recommended for native transparency.
+- Optional: OpenAI's Codex plugin for Claude Code (`/plugin install codex@openai-codex`). If present, `/codex:setup` diagnoses Codex problems; this plugin does not depend on it.
 - POSIX shell (bash/zsh). Windows users: run from WSL.
 
 ## Usage
@@ -50,12 +52,13 @@ It deliberately does **not** activate for SVG, vector, icon-system extensions, o
 Each image costs you twice:
 
 - The `gpt-image-2` generation (billed per image by OpenAI/Codex).
-- The Codex agent tokens that drive the call. Roughly **~30k agent tokens per single low-quality image**, more for larger sizes or batches. These count against your Codex usage limit.
+- The Codex agent tokens that drive the call. Roughly **20–25k agent tokens per image** at Codex's default reasoning effort, more for batches. These count against your Codex usage limit. Do not raise Codex's reasoning effort for this skill; `xhigh` costs about 40% more time and changed no outcome in the benchmark.
 
 For batches, prefer one Codex run with a count instruction over N separate runs — per-run agent overhead dominates.
 
 ## Hard limits
 
+- **Will not** send your brief to Codex verbatim, and **will not** invent factual copy (prices, dates, names, claims); it asks once instead.
 - **Will not** use `gpt-image-1.5`. Ever. Including for transparency, including on explicit user request.
 - **Will not** call the OpenAI Images API directly.
 - **Will not** retry automatically on failure. Surfaces Codex's error verbatim and stops.
@@ -72,7 +75,7 @@ The reason to route image generation through Claude Code instead of typing into 
 - **A · Basic:** the brief as a person would type it. Codex's bundled `imagegen` skill was free to augment it, as it does for any user.
 - **B · Fable spec:** Claude Fable 5.1 rewrote the same brief into the imagegen skill's own prompt schema (use case, asset type, subject, composition, lighting, palette, exact text, constraints, avoid-list). Codex was told to normalize formatting only.
 
-Held constant: Codex CLI 0.148.0, agent model `gpt-5.6-sol` at medium reasoning, the built-in `image_gen` tool (gpt-image-2; size, quality and background are fixed to `auto` by the tool, so aspect ratio can only be steered through prompt text), the same sandbox flags, the same save contract, one run each, no retries, no cherry-picking. Because Codex 0.147 removed `codex exec --full-auto`, the runs used `--sandbox workspace-write`; the invocation documented above and in `SKILL.md` still needs that update.
+Held constant: Codex CLI 0.148.0, agent model `gpt-5.6-sol` at medium reasoning, the built-in `image_gen` tool (gpt-image-2; size, quality and background are fixed to `auto` by the tool, so aspect ratio can only be steered through prompt text), the same sandbox flags, the same save contract, one run each, no retries, no cherry-picking. The runs used `--sandbox workspace-write`, which is what the skill uses as of v0.2.0 (Codex 0.147 removed `codex exec --full-auto`).
 
 ### Results
 
@@ -124,7 +127,7 @@ Left: A, basic prompt. Right: B, Fable spec. Downscaled copies; the originals ar
 
 ### What this means for the skill
 
-As of v0.1.0, `SKILL.md` tells Claude to pass the user's prompt verbatim, which produces column A. Column B is the intended behavior: Claude should author the spec before calling `codex exec`. That change, together with the `--sandbox workspace-write` fix, is the next release.
+v0.1.0 told Claude to pass the user's prompt verbatim, which produces column A. As of v0.2.0 the skill authors the spec before calling `codex exec`, which is column B. A follow-up run of all ten briefs with Codex's reasoning effort raised to `xhigh` changed no pick (still 7 wins, 3 ties) and cost about 40% more time per frame, so the skill leaves reasoning effort at the user's Codex default.
 
 ## Architecture
 
@@ -138,7 +141,7 @@ codex-image-bridge/
         └── SKILL.md         # The skill itself
 ```
 
-The skill is pure SKILL.md — no Node wrapper, no Python helpers, no companion scripts. Claude Code reads SKILL.md, builds the `codex exec` invocation per the documented contract, runs it, parses the captured last-message file, and replies. All implementation lives in the prose; the prose is the program.
+The skill is pure SKILL.md — no Node wrapper, no Python helpers, no companion scripts. Claude Code reads SKILL.md, writes the spec, builds the `codex exec` invocation per the documented contract, runs it, parses the captured last-message file, and replies. All implementation lives in the prose; the prose is the program.
 
 ## Contributing
 

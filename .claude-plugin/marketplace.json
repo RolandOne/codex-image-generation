@@ -8,8 +8,8 @@
     {
       "name": "codex-image-bridge",
       "source": ".",
-      "description": "Generate or edit raster images by delegating to Codex's built-in imagegen skill. Sandbox-correct, gpt-image-2 only, strict output contract.",
-      "version": "0.1.0",
+      "description": "Generate or edit raster images: Claude writes the prompt spec, Codex's built-in imagegen skill generates. Sandbox-correct, gpt-image-2 only, native transparency, strict output contract.",
+      "version": "0.2.0",
       "category": "creative",
       "keywords": [
         "image-generation",
