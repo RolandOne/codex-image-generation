@@ -18,7 +18,7 @@ Benchmarked on 2026-09-02 across ten briefs: the spec beat the verbatim brief on
 
 ## Prerequisites
 
-- **Codex CLI installed and logged in.** `codex --version` prints a version and `codex login status` reports a login. Tested on Codex 0.148; every flag below also exists on older builds. If Codex is missing or logged out, tell the user to install it and run `codex login`. If OpenAI's Codex plugin for Claude Code (`codex@openai-codex`) happens to be installed, `/codex:setup` can diagnose it, but this skill does not depend on that plugin.
+- **Codex CLI installed, logged in, and new enough for the configured model.** `codex --version` prints a version and `codex login status` reports a login. Every flag below exists on Codex 0.148 and later. Since Codex 0.153.4 the bundled default agent model is GPT-6 Astra (`gpt-6-astra`); a CLI older than 0.153 fails with `The 'gpt-6-astra' model requires a newer version of Codex` when that model is configured, so keep Codex current (`npm install -g @openai/codex@latest`, or your package manager). If Codex is missing or logged out, tell the user to install it and run `codex login`. If OpenAI's Codex plugin for Claude Code (`codex@openai-codex`) happens to be installed, `/codex:setup` can diagnose it, but this skill does not depend on that plugin.
 - **Codex's bundled `imagegen` system skill** at `${CODEX_HOME:-$HOME/.codex}/skills/.system/imagegen/SKILL.md`. It ships with Codex; if it is missing, the user should upgrade Codex.
 - **POSIX shell** (bash/zsh). On Windows, run from WSL or Git Bash.
 
@@ -170,6 +170,7 @@ If the Bash call exited non-zero, or the last message has no `SAVED:` line, or a
 
 - Quote Codex's last message verbatim.
 - If it indicates Codex is missing or logged out, tell the user to install Codex or run `codex login`.
+- If it says the configured model requires a newer version of Codex, tell the user to upgrade Codex. Do not work around it with `-m`; a different agent model changes the results this skill was benchmarked on.
 - Stop. Do not retry, do not call the OpenAI API directly, do not generate a placeholder. Still remove the result file.
 
 ## Hard rules
